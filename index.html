@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>For Laxmi 🎀</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;color:#624452;background:#fff7fa;overflow-x:hidden
+}
+body:before{
+content:"";position:fixed;inset:0;z-index:-5;
+background:
+radial-gradient(circle at 10% 10%,#ffdce9,transparent 25%),
+radial-gradient(circle at 90% 85%,#ffe6ef,transparent 28%),#fff8fb
+}
+.screen{
+display:none;min-height:100vh;width:100%;padding:25px 12px;
+align-items:center;justify-content:center;animation:pageIn .6s ease
+}
+.screen.active{display:flex}
+@keyframes pageIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:none}
+}
+.card{
+width:min(620px,96%);padding:40px 25px;background:#fff;
+border:1px solid #f1d4df;border-radius:28px;text-align:center;
+box-shadow:0 25px 50px rgba(120,60,85,.10),0 5px 0 #f6dce5
+}
+.script{font-family:cursive}
+.pink{color:#dc6d96}
+h1{font-size:clamp(55px,12vw,90px);line-height:.9}
+h2{font-size:clamp(40px,9vw,65px)}
+.sub{margin-top:18px;line-height:1.9;color:#80616d}
+.date{margin:18px 0;color:#b58b9a;font-size:12px;letter-spacing:4px}
+
+button{
+border:0;padding:13px 25px;margin-top:22px;border-radius:30px;
+background:#ed91b1;color:white;font-weight:600;cursor:pointer;
+box-shadow:0 7px 0 #d87596,0 12px 22px rgba(220,141,169,.35);
+transition:.2s
+}
+button:hover{transform:translateY(-3px)}
+button:active{transform:translateY(3px);box-shadow:0 3px 0 #d87596}
+button:disabled{cursor:not-allowed}
+
+.input{
+display:block;width:min(350px,100%);margin:25px auto 8px;padding:14px 18px;
+border-radius:15px;border:1px solid #edc5d2;background:#fffafb;
+outline:none;color:#6a4654;text-align:center;font-size:15px
+}
+.error{min-height:23px;color:#d7658c;font-size:13px}
+
+/* CAT */
+.cute-cat{
+position:fixed;right:18px;bottom:15px;width:145px;max-width:32vw;
+z-index:900;pointer-events:none;
+filter:drop-shadow(0 10px 12px rgba(100,50,70,.15));
+animation:catFloat 3s ease-in-out infinite
+}
+@keyframes catFloat{
+0%,100%{transform:translateY(0) rotate(0)}
+50%{transform:translateY(-10px) rotate(2deg)}
+}
+
+/* CURTAIN */
+#curtain{
+position:fixed;inset:0;z-index:5000;display:none;
+pointer-events:none;overflow:hidden;background:#701637
+}
+.curtain-left,.curtain-right{
+position:absolute;top:0;width:51%;height:100%;
+background:repeating-linear-gradient(
+90deg,#7f1741 0,#a52858 18px,#741437 36px,#b73463 54px,#84183f 72px);
+box-shadow:inset 0 0 35px rgba(35,0,15,.4),0 0 30px rgba(55,0,25,.4)
+}
+.curtain-left{left:0;border-right:5px solid #d9a94a}
+.curtain-right{right:0;border-left:5px solid #d9a94a}
+.curtain-left:before,.curtain-right:before{
+content:"";position:absolute;inset:0;
+background:repeating-linear-gradient(
+90deg,transparent 0,rgba(255,255,255,.1) 8px,
+transparent 18px,rgba(0,0,0,.15) 30px,transparent 45px)
+}
+#curtain:before{
+content:"";position:absolute;z-index:20;top:0;left:0;width:100%;height:82px;
+background:linear-gradient(to bottom,#f8d77a,#d49a31 45%,#f4ca62 70%,#b77a1d);
+clip-path:polygon(
+0 0,100% 0,100% 58%,94% 82%,88% 65%,82% 82%,76% 65%,
+70% 82%,64% 65%,58% 82%,52% 65%,46% 82%,40% 65%,34% 82%,
+28% 65%,22% 82%,16% 65%,10% 82%,4% 65%,0 82%)
+}
+.curtain-left:after,.curtain-right:after{
+content:"✦";position:absolute;top:50%;width:42px;height:42px;
+line-height:39px;text-align:center;border-radius:50%;
+background:radial-gradient(circle,#ffeaa0,#c78926);color:white;font-size:22px;
+border:3px solid #f5d77a;
+box-shadow:0 0 15px rgba(255,215,100,.65),0 5px 12px rgba(50,0,20,.35);
+transform:translateY(-50%)
+}
+.curtain-left:after{right:-23px}
+.curtain-right:after{left:-23px}
+.curtain-text{
+position:absolute;z-index:100;left:50%;top:47%;
+transform:translate(-50%,-50%);
+color:#fff;text-align:center;font-family:cursive;
+font-size:clamp(30px,7vw,52px);
+text-shadow:0 3px 8px rgba(40,0,15,.5),0 0 18px rgba(255,220,130,.4);
+white-space:nowrap
+}
+.curtain-text small{
+display:block;margin-top:12px;font-family:Arial;
+font-size:12px;letter-spacing:4px
+}
+.curtain-open .curtain-left{
+animation:curtainLeft 2.1s cubic-bezier(.7,0,.2,1) forwards
+}
+.curtain-open .curtain-right{
+animation:curtainRight 2.1s cubic-bezier(.7,0,.2,1) forwards
+}
+.curtain-open .curtain-text{
+animation:curtainText 1.2s ease forwards
+}
+@keyframes curtainLeft{
+to{transform:translateX(-100%) scaleX(.82)}
+}
+@keyframes curtainRight{
+to{transform:translateX(100%) scaleX(.82)}
+}
+@keyframes curtainText{
+0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}
+}
+
+/* SPARKLES */
+.sparkle{
+position:fixed;pointer-events:none;z-index:5500;
+font-size:18px;color:white;
+animation:sparkleFly 1.8s ease-out forwards;
+text-shadow:0 0 5px white,0 0 12px #ffd6e5,0 0 20px white
+}
+@keyframes sparkleFly{
+0%{opacity:0;transform:scale(.2) translateY(20px) rotate(0)}
+25%{opacity:1;transform:scale(1.4) rotate(45deg)}
+100%{opacity:0;transform:scale(.5) translateY(-90px) rotate(180deg)}
+}
+
+/* MUSIC */
+#musicBtn{
+position:fixed;right:15px;bottom:15px;width:48px;height:48px;
+padding:0;margin:0;border-radius:50%;z-index:1000
+}
+
+/* STEPS */
+.section{
+width:min(1000px,100%);text-align:center;padding:35px 8px
+}
+.title{
+font-family:cursive;color:#dc6d96;
+font-size:clamp(48px,9vw,72px)
+}
+.subtitle{color:#896875;margin:5px auto 30px}
+.unlock-grid{
+width:min(880px,100%);margin:35px auto;
+display:grid;grid-template-columns:repeat(4,1fr);gap:18px
+}
+.unlock{
+min-height:155px;padding:25px 10px;background:#fff;
+border:1px solid #f1d6df;border-radius:23px;
+box-shadow:0 14px 0 #f4dce4,0 20px 30px rgba(100,50,70,.1);
+cursor:pointer;transition:.35s
+}
+.unlock:hover{transform:translateY(-8px)}
+.unlock .icon{font-size:40px;margin-bottom:8px}
+.unlock b{display:block}
+.unlock small{display:block;margin-top:8px;color:#a48490}
+.locked{opacity:.35;cursor:not-allowed}
+.locked:hover{transform:none}
+
+/* BALLOONS */
+.balloon-area{
+position:relative;width:min(720px,100%);
+height:450px;margin:auto;overflow:hidden
+}
+.balloon{
+position:absolute;width:70px;height:86px;border-radius:50%;cursor:pointer;
+box-shadow:inset -13px -14px 20px rgba(80,37,45,.16),
+inset 10px 8px 13px rgba(255,255,255,.5);
+animation:balloonFloat 3.3s ease-in-out infinite;transition:.3s
+}
+.balloon:before{
+content:"";position:absolute;width:12px;height:18px;top:9px;left:14px;
+border-radius:50%;background:rgba(255,255,255,.35);
+transform:rotate(-30deg)
+}
+.balloon:after{
+content:"";position:absolute;left:50%;top:84px;width:1px;height:125px;
+background:#b98b9b
+}
+@keyframes balloonFloat{
+50%{transform:translateY(-20px) rotate(3deg)}
+}
+.balloon.pop{animation:pop .4s forwards}
+@keyframes pop{
+60%{transform:scale(1.45)}
+100%{opacity:0;transform:scale(2)}
+}
+.b1{left:5%;top:35%;background:linear-gradient(145deg,#ffb6d0,#ec709f)}
+.b2{left:20%;top:9%;background:linear-gradient(145deg,#d9c2ff,#a98bea)}
+.b3{left:39%;top:38%;background:linear-gradient(145deg,#ffd0b5,#f39a72)}
+.b4{left:57%;top:12%;background:linear-gradient(145deg,#b9e8ff,#69bde8)}
+.b5{right:5%;top:36%;background:linear-gradient(145deg,#c8f3d5,#72cf9b)}
+.b6{left:29%;top:67%;background:linear-gradient(145deg,#fff0a8,#e8c85c)}
+.b7{right:28%;top:65%;background:linear-gradient(145deg,#f6b0d0,#d96c9b)}
+
+#balloonMessage{
+position:absolute;left:50%;top:50%;
+width:min(340px,85%);padding:23px 20px;
+background:white;border:1px solid #f0d5df;border-radius:22px;
+box-shadow:0 15px 35px rgba(100,50,70,.15);
+color:#765563;font-family:cursive;font-size:27px;
+z-index:20;display:none;
+transform:translate(-50%,-50%) scale(.8)
+}
+#balloonMessage.show{
+display:block;animation:messagePop .35s forwards
+}
+@keyframes messagePop{
+to{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+#balloonDone{display:none}
+
+/* PHOTOS */
+.photos{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:25px;max-width:850px;margin:40px auto
+}
+.photo-card{
+background:white;padding:10px 10px 15px;border-radius:5px;
+box-shadow:0 17px 32px rgba(100,50,70,.14);
+cursor:pointer;transition:.4s
+}
+.photo-card:hover{transform:translateY(-10px) rotate(1deg)}
+.photo{
+width:100%;height:310px;object-fit:contain;display:block;
+background:#faf5f7;filter:blur(8px);transition:1s
+}
+.photo.reveal{filter:blur(0)}
+.photo-note{
+font-family:cursive;font-size:21px;color:#795563;margin-top:7px
+}
+
+/* EXAM */
+.exam{
+max-width:700px;margin:30px auto;padding:28px;text-align:left;
+background:white;border:1px solid #f0d8df;border-radius:23px;
+box-shadow:8px 10px 0 #f5dfe6,0 18px 30px rgba(100,50,70,.08)
+}
+.exam p{
+padding:14px 3px;border-bottom:1px dashed #efd5de;
+line-height:1.7;color:#765561
+}
+
+/* FRIENDSHIP */
+.friendship-grid{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:20px;max-width:850px;margin:25px auto 35px
+}
+.friend-card{
+background:white;padding:27px 23px;text-align:left;
+border:1px solid #f0d8df;border-radius:24px;
+box-shadow:0 12px 0 #f4dce4,0 20px 28px rgba(100,50,70,.09);
+transition:.35s
+}
+.friend-card:hover{transform:translateY(-8px)}
+.friend-card.full{
+grid-column:1/-1;text-align:center
+}
+.friend-icon{font-size:32px;margin-bottom:10px}
+.friend-card p{
+color:#765561;line-height:1.85;font-size:14px
+}
+
+/* ENVELOPE */
+.envelope-area{
+width:100%;max-width:440px;height:410px;margin:35px auto 20px;
+position:relative;perspective:1200px;display:flex;
+justify-content:center;align-items:flex-end;overflow:visible
+}
+.envelope{
+position:relative;width:min(400px,90vw);height:230px;
+background:#f0a3bb;border-radius:12px;
+box-shadow:0 25px 40px rgba(100,50,70,.18)
+}
+.envelope:after{
+content:"";position:absolute;inset:0;background:#e994ae;
+clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+z-index:4
+}
+.flap{
+position:absolute;left:0;top:0;width:100%;height:150px;
+background:#eca0b8;clip-path:polygon(0 0,50% 100%,100% 0);
+transform-origin:top center;transition:1s;z-index:7
+}
+.envelope.open .flap{transform:rotateX(180deg)}
+.letter{
+position:absolute;left:5%;width:90%;min-height:210px;max-height:290px;
+top:15px;padding:24px 18px;background:#fffdfd;border-radius:10px;
+box-shadow:0 8px 20px rgba(100,50,70,.12);z-index:3;
+transition:transform 1s ease,top 1s ease;
+overflow-y:auto;text-align:center
+}
+.letter h3{
+font-family:cursive;color:#d96e96;font-size:34px
+}
+.letter p{
+font-size:13px;line-height:1.75;color:#755563;margin-top:8px
+}
+.envelope.open .letter{
+top:-105px;transform:translateZ(35px);z-index:8
+}
+
+/* CAKE */
+.cake-area{
+width:330px;height:390px;margin:15px auto 20px;
+position:relative;display:flex;align-items:flex-end;
+justify-content:center
+}
+.cake{width:270px;height:210px;position:relative}
+.cake-bottom{
+position:absolute;bottom:0;left:15px;width:240px;height:90px;
+background:linear-gradient(90deg,#e987a9,#f5abc1,#e987a9);
+border-radius:15px 15px 25px 25px;
+box-shadow:inset 0 -12px 15px rgba(130,40,70,.12),
+0 18px 25px rgba(100,50,70,.15)
+}
+.cake-middle{
+position:absolute;bottom:70px;left:30px;width:210px;height:65px;
+background:#ffe0e9;border-radius:15px 15px 20px 20px
+}
+.cake-top{
+position:absolute;bottom:120px;left:20px;width:230px;height:55px;
+background:#fff0f5;border-radius:50%;
+box-shadow:0 5px 0 #f3cada,0 10px 15px rgba(100,50,70,.1)
+}
+.cake-cream{
+position:absolute;bottom:107px;left:35px;width:200px;height:35px;
+border-radius:50%;background:#fff;z-index:5
+}
+.cake-cream:before,.cake-cream:after{
+content:"";position:absolute;width:25px;height:35px;
+background:white;border-radius:50%
+}
+.cake-cream:before{left:35px;top:12px}
+.cake-cream:after{right:35px;top:10px}
+.candle{
+position:absolute;left:50%;bottom:162px;
+transform:translateX(-50%);width:22px;height:78px;
+border-radius:5px;
+background:repeating-linear-gradient(
+45deg,#ef91ae 0,#ef91ae 8px,#fff 8px,#fff 15px);
+z-index:10;cursor:pointer
+}
+.wick{
+position:absolute;top:-9px;left:50%;width:3px;height:10px;
+background:#5c3942;transform:translateX(-50%)
+}
+.flame{
+position:absolute;left:50%;top:-47px;width:27px;height:43px;
+transform:translateX(-50%) scale(0);opacity:0;
+background:radial-gradient(
+ellipse at center bottom,#fff6a0 0,#ffd24d 35%,
+#f28a35 70%,transparent 72%);
+border-radius:50% 50% 45% 45%;
+filter:drop-shadow(0 0 12px #ffbd4a)
+}
+.flame.lit{
+opacity:1;animation:flame 1s ease-in-out infinite alternate
+}
+@keyframes flame{
+from{transform:translateX(-50%) scale(.9) rotate(-3deg)}
+to{transform:translateX(-50%) scale(1.08) rotate(3deg)}
+}
+.cake-message{
+display:none;margin-top:10px;animation:pageIn .8s ease
+}
+.cake-message.show{display:block}
+.cake-message h2{
+font-family:cursive;color:#dc6d96
+}
+.cake-message p{
+margin-top:15px;color:#765563;line-height:1.8
+}
+
+/* CONFETTI */
+.confetti{
+position:fixed;top:-20px;width:7px;height:13px;
+z-index:950;animation:fall 4s linear forwards
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(700deg)}
+}
+
+/* TOAST */
+.toast{
+position:fixed;bottom:25px;left:50%;
+transform:translateX(-50%) translateY(20px);
+background:white;color:#754b5a;border:1px solid #edced8;
+padding:11px 18px;border-radius:30px;
+box-shadow:0 8px 25px rgba(100,50,70,.13);
+opacity:0;transition:.3s;z-index:6000;font-size:13px
+}
+.toast.show{
+opacity:1;transform:translateX(-50%) translateY(0)
+}
+
+/* MOBILE */
+@media(max-width:700px){
+.screen{padding:20px 8px}
+.card{width:97%;padding:35px 17px}
+.unlock-grid{
+grid-template-columns:repeat(2,1fr);gap:14px
+}
+.unlock{min-height:140px;padding:22px 7px}
+.balloon-area{height:480px}
+.balloon{width:55px;height:70px}
+.balloon:after{top:69px}
+.photos{
+grid-template-columns:1fr;max-width:330px
+}
+.photo{height:300px}
+.friendship-grid{
+grid-template-columns:1fr;max-width:350px
+}
+.friend-card.full{grid-column:auto}
+.envelope-area{
+height:430px;margin:30px auto
+}
+.envelope{
+width:88vw;max-width:360px;height:210px
+}
+.flap{height:135px}
+.letter{
+width:90%;left:5%;min-height:190px;
+max-height:280px;padding:20px 15px
+}
+.envelope.open .letter{top:-120px}
+.cake-area{
+transform:scale(.88);margin-left:auto;margin-right:auto
+}
+.curtain-text{font-size:32px}
+.cute-cat{
+width:105px;max-width:27vw;right:8px;bottom:65px
+}
+}
+@media(max-width:380px){
+.unlock{min-height:130px}
+.envelope{width:92vw}
+.cake-area{
+transform:scale(.78);transform-origin:center bottom
+}
+.cute-cat{
+width:88px;max-width:25vw;right:5px;bottom:65px
+}
+}
+</style>
+</head>
+
+<body>
+
+<img src="cat.png" class="cute-cat" alt="Cute birthday cat">
+
+<div id="curtain">
+<div class="curtain-left"></div>
+<div class="curtain-right"></div>
+<div class="curtain-text">
+✨ Something special... ✨
+<small>JUST FOR YOU</small>
+</div>
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+<div id="toast" class="toast"></div>
+
+<!-- OPENING -->
+<section class="screen active" id="opening">
+<div class="card">
+<div class="script pink" style="font-size:65px">Hey Laxmi!</div>
+<div class="date">31 • 08 • 2026</div>
+
+<p class="sub">
+Pata hai ye website tumhare birthday ke liye hai... 😌
+<br><br>
+Lekin andar kya hai, woh abhi nahi pata 👀
+</p>
+
+<button onclick="startMusic();go('lock')">
+Chalo dekhte hain 👀
+</button>
+</div>
+</section>
+
+<!-- PASSWORD -->
+<section class="screen" id="lock">
+<div class="card">
+<div style="font-size:55px">🔐</div>
+<h2 class="script pink">A little secret</h2>
+<p class="sub">Password ke bina entry nahi milegi 😌</p>
+
+<input class="input" id="password" type="password"
+placeholder="Password"
+onkeydown="if(event.key==='Enter')unlock()">
+
+<button onclick="unlock()">Unlock 🔓</button>
+
+<div class="error" id="error"></div>
+<small style="color:#b994a1">Hint: birthday date 😉</small>
+</div>
+</section>
+
+<!-- BIRTHDAY -->
+<section class="screen" id="birthday">
+<div class="card">
+<div style="font-size:58px">🎂</div>
+<p>Okay... you got in 👀</p>
+
+<h1 class="script pink">Happy Birthday</h1>
+<h1 class="script">Laxmi</h1>
+
+<div class="date">31 AUGUST 2026</div>
+
+<p class="sub">
+Aaj ka din tumhara hai, toh thoda sa time iske naam bhi banta hai. 🌸
+</p>
+
+<button onclick="go('steps')">There's more 👀</button>
+</div>
+</section>
+
+<!-- STEPS -->
+<section class="screen" id="steps">
+<div class="section">
+
+<h2 class="title">Chalo ek-ek karke 👀</h2>
+<p class="subtitle">Shortcut maarne ki koshish mat karna 😂</p>
+
+<div class="unlock-grid">
+
+<div class="unlock" id="u1" onclick="openStep(1)">
+<div class="icon">🎈</div>
+<b>Step 1</b>
+<small>Open me 🔓</small>
+</div>
+
+<div class="unlock locked" id="u2" onclick="openStep(2)">
+<div class="icon">📸</div>
+<b>Step 2</b>
+<small>Locked 🔒</small>
+</div>
+
+<div class="unlock locked" id="u3" onclick="openStep(3)">
+<div class="icon">📚</div>
+<b>Step 3</b>
+<small>Locked 🔒</small>
+</div>
+
+<div class="unlock locked" id="u4" onclick="openStep(4)">
+<div class="icon">💌</div>
+<b>Step 4</b>
+<small>Locked 🔒</small>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- BALLOONS -->
+<section class="screen" id="balloons">
+<div class="section">
+
+<h2 class="title">Pop them all 🎈</h2>
+<p class="subtitle">Har balloon ke andar ek chhoti si baat hai...</p>
+
+<div class="balloon-area">
+
+<div id="balloonMessage"></div>
+
+<div class="balloon b1" onclick="popBalloon(this)"></div>
+<div class="balloon b2" onclick="popBalloon(this)"></div>
+<div class="balloon b3" onclick="popBalloon(this)"></div>
+<div class="balloon b4" onclick="popBalloon(this)"></div>
+<div class="balloon b5" onclick="popBalloon(this)"></div>
+<div class="balloon b6" onclick="popBalloon(this)"></div>
+<div class="balloon b7" onclick="popBalloon(this)"></div>
+
+</div>
+
+<div id="balloonDone">
+<h2 class="script pink">Ho gaya 😂</h2>
+<button onclick="go('steps')">Step 2 pe chalo →</button>
+</div>
+
+</div>
+</section>
+
+<!-- PHOTOS -->
+<section class="screen" id="photos">
+<div class="section">
+
+<h2 class="title">Kuch photos 📸</h2>
+<p class="subtitle">Teeno ko click karke dekho 😄</p>
+
+<div class="photos">
+
+<div class="photo-card" onclick="revealPhoto(this)">
+<img src="photo1.jpeg" class="photo" alt="Photo 1">
+<div class="photo-note">Ye wali 😄</div>
+</div>
+
+<div class="photo-card" onclick="revealPhoto(this)">
+<img src="photo2.jpeg" class="photo" alt="Photo 2">
+<div class="photo-note">Ye bhi achhi hai ✨</div>
+</div>
+
+<div class="photo-card" onclick="revealPhoto(this)">
+<img src="photo3.jpeg" class="photo" alt="Photo 3">
+<div class="photo-note">Aur ye wali 😂</div>
+</div>
+
+</div>
+
+<button id="photoNext" onclick="finishPhotos()" disabled style="opacity:.4">
+Pehle teeno dekh lo 👀
+</button>
+
+</div>
+</section>
+
+<!-- EXAMS -->
+<section class="screen" id="exam">
+<div class="section">
+
+<h2 class="title">Birthday + Exams 📚</h2>
+<p class="subtitle">Is timing ka kya hi kehna 😂</p>
+
+<div class="exam">
+
+<p>Aise birthday ke beech exam rakhne ka idea kisne diya? 😭</p>
+
+<p>Kuch lagta hai JUT ko tumse koi dushmani hai, tumhare birthday ke beech mein hi exam rakh diya 😂</p>
+
+<p>Birthday bhi manana hai aur padhna bhi hai... life ne combo pack de diya 😂</p>
+
+<p>Aaj thoda enjoy kar lena, phir kitab bhi khol lena... warna exam hall mein birthday yaad aayega 😂</p>
+
+<p>Aur haan, exam ke baad birthday party yaad se dena 😂🎂</p>
+
+</div>
+
+<h3>Birthday ke baad? 👀</h3>
+
+<button onclick="examAnswer('party')">Party 🎉</button>
+<button onclick="examAnswer('study')">Padhai 📚</button>
+
+<p id="answerText" style="margin-top:15px"></p>
+
+<button onclick="finishExam()">Aage chalo 💌</button>
+
+</div>
+</section>
+
+<!-- FRIENDSHIP -->
+<section class="screen" id="friendship">
+<div class="section">
+
+<h2 class="title">Bas ek baat... 🌸</h2>
+
+<div class="friendship-grid">
+
+<div class="friend-card">
+<div class="friend-icon">🌷</div>
+<p>
+Kuch dost bahut saalon se hote hain, aur kuch log kam samay mein hi acche dost ban jaate hain.
+Bas unke saath dosti simple si hoti hai, par achhi lagti hai. 😊
+</p>
+</div>
+
+<div class="friend-card">
+<div class="friend-icon">🤝</div>
+<p>
+Har roz baat hona zaroori nahi hota, bas jab baat ho toh achhi lage —
+aisi dosti achhi hoti hai. 😊
+</p>
+</div>
+
+<div class="friend-card">
+<div class="friend-icon">✨</div>
+<p>
+Zindagi mein log aate-jaate rahenge, bas kuch acche dost hamesha yaad reh jaate hain.
+</p>
+</div>
+
+<div class="friend-card">
+<div class="friend-icon">🌸</div>
+<p>
+Umeed hai ye dosti aise hi bani rahe, bina kisi formality ke,
+bas simple aur achhi si. ❤️
+</p>
+</div>
+
+<div class="friend-card full">
+<div class="friend-icon">💗</div>
+<p>
+Bas itna hi kehna tha — birthday enjoy karo, khush raho,
+aur haan... cake ka ek piece mere naam ka bhi 😂🎂
+</p>
+</div>
+
+</div>
+
+<button onclick="go('letter')">Ek chhoti si baat 💌</button>
+
+</div>
+</section>
+
+<!-- LETTER -->
+<section class="screen" id="letter">
+<div class="section">
+
+<h2 class="title">One last thing 💌</h2>
+<p class="subtitle">Isko thoda dhyaan se kholna...</p>
+
+<div class="envelope-area">
+
+<div class="envelope" id="envelope">
+
+<div class="letter">
+
+<h3>Ek chhoti si baat 💗</h3>
+
+<p>
+Aaj ke din bas itna kehna hai ki tumhara ye naya year achha ho,
+bahut saari khushiyan laaye aur tumhare face pe ye smile hamesha bani rahe.
+Baaki wishes toh birthday ke saath mil hi gayi hongi 😄🎂
+</p>
+
+</div>
+
+<div class="flap"></div>
+
+</div>
+
+</div>
+
+<button onclick="openEnvelope()">Open Letter 💌</button>
+
+<button onclick="go('surprise')">Last Surprise 🎂</button>
+
+</div>
+</section>
+
+<!-- SURPRISE -->
+<section class="screen" id="surprise">
+<div class="section">
+
+<h2 class="title">One last surprise 🎂</h2>
+
+<p class="subtitle">
+Candle pe click karna... 🕯️
+</p>
+
+<div class="cake-area">
+
+<div class="cake">
+
+<div class="cake-bottom"></div>
+<div class="cake-middle"></div>
+<div class="cake-top"></div>
+<div class="cake-cream"></div>
+
+<div class="candle" onclick="toggleCandle()">
+<div class="wick"></div>
+<div class="flame" id="flame"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="cake-message" id="cakeMessage">
+
+<h2>Happy Birthday Laxmi! 🎉</h2>
+
+<p>
+Kuch log kam samay mein bhi acche dost ban jaate hain,
+aur phir unke saath dosti bas naturally achhi lagne lagti hai. 😊
+</p>
+
+<p>
+Bas hamesha khush raho, smile karti raho
+aur apna birthday enjoy karo! 🎂✨
+</p>
+
+</div>
+
+</div>
+</section>
+
+<script>
+
+/* MUSIC */
+const music=document.getElementById("music");
+
+function startMusic(){
+music.volume=.35;
+music.play().catch(()=>{});
+}
+
+function toggleMusic(){
+if(music.paused){
+music.play().catch(()=>{});
+document.getElementById("musicBtn").innerHTML="🔊";
+}else{
+music.pause();
+document.getElementById("musicBtn").innerHTML="🎵";
+}
+}
+
+/* PAGE NAVIGATION */
+function go(id){
+
+document.querySelectorAll(".screen").forEach(s=>{
+s.classList.remove("active");
+});
+
+const target=document.getElementById(id);
+
+if(target){
+target.classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+}
+
+/* PASSWORD */
+function unlock(){
+
+const input=document.getElementById("password").value.trim();
+const error=document.getElementById("error");
+
+if(
+input==="3108" ||
+input==="31082026" ||
+input==="31/08/2026" ||
+input==="31-08-2026"
+){
+
+error.innerHTML="";
+
+const curtain=document.getElementById("curtain");
+curtain.style.display="block";
+curtain.classList.add("curtain-open");
+
+setTimeout(()=>{
+
+go("birthday");
+
+createSparkles();
+
+setTimeout(()=>{
+curtain.style.display="none";
+curtain.classList.remove("curtain-open");
+},700);
+
+},1700);
+
+}else{
+
+error.innerHTML="Wrong password 😭 Hint dobara dekho 👀";
+
+}
+
+}
+
+/* SPARKLES */
+function createSparkles(){
+
+for(let i=0;i<35;i++){
+
+const s=document.createElement("div");
+
+s.className="sparkle";
+s.innerHTML=["✦","✧","✨","⋆"][Math.floor(Math.random()*4)];
+
+s.style.left=Math.random()*100+"vw";
+s.style.top=(25+Math.random()*55)+"vh";
+s.style.animationDelay=Math.random()*.5+"s";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),2300);
+
+}
+
+}
+
+/* STEPS */
+let unlocked=1;
+
+function openStep(n){
+
+if(n>unlocked){
+showToast("Pehle previous step complete karo 😄");
+return;
+}
+
+if(n===1){
+go("balloons");
+}
+else if(n===2){
+go("photos");
+}
+else if(n===3){
+go("exam");
+}
+else if(n===4){
+go("friendship");
+}
+
+}
+
+/* UNLOCK NEXT STEP */
+function unlockStep(n){
+
+if(n>unlocked){
+unlocked=n;
+const box=document.getElementById("u"+n);
+
+if(box){
+box.classList.remove("locked");
+
+const small=box.querySelector("small");
+
+if(small)small.innerHTML="Open me 🔓";
+}
+}
+
+}
+
+/* BALLOONS */
+const balloonMessages=[
+"Birthday pe bas smile karna allowed hai 😄",
+"Aaj calories count nahi karni... cake hai bhai 😂🎂",
+"Ek aur saal old... congratulations 😂",
+"Hope aaj ka din tumhare liye mast ho ✨",
+"Birthday girl ko full VIP treatment milna chahiye 😌",
+"Exam ko aaj ignore kar do... kal dekhenge 😂",
+"Bas khush raho aur enjoy karo 🎈"
+];
+
+let popped=0;
+let balloonTimer=null;
+
+function popBalloon(el){
+
+if(el.classList.contains("pop"))return;
+
+const index=[...document.querySelectorAll(".balloon")].indexOf(el);
+
+el.classList.add("pop");
+
+popped++;
+
+const msg=document.getElementById("balloonMessage");
+
+msg.innerHTML=balloonMessages[index]||"Happy Birthday! 🎉";
+msg.classList.remove("show");
+
+void msg.offsetWidth;
+
+msg.classList.add("show");
+
+clearTimeout(balloonTimer);
+
+balloonTimer=setTimeout(()=>{
+
+msg.classList.remove("show");
+
+},3000);
+
+if(popped===7){
+
+setTimeout(()=>{
+
+document.getElementById("balloonDone").style.display="block";
+
+unlockStep(2);
+
+},900);
+
+}
+
+}
+
+/* PHOTOS */
+let photosViewed=0;
+
+function revealPhoto(card){
+
+const img=card.querySelector(".photo");
+
+if(!img.classList.contains("reveal")){
+
+img.classList.add("reveal");
+photosViewed++;
+
+}
+
+if(photosViewed===3){
+
+const btn=document.getElementById("photoNext");
+
+btn.disabled=false;
+btn.style.opacity="1";
+btn.innerHTML="Step 3 pe chalo →";
+
+}
+
+}
+
+function finishPhotos(){
+
+if(photosViewed<3)return;
+
+unlockStep(3);
+go("exam");
+
+}
+
+/* EXAM */
+function examAnswer(type){
+
+const answer=document.getElementById("answerText");
+
+if(type==="party"){
+
+answer.innerHTML="Correct answer 😂🎉";
+
+}else{
+
+answer.innerHTML="Padhai bhi zaroori hai... lekin birthday ke baad 😂📚";
+
+}
+
+}
+
+function finishExam(){
+
+unlockStep(4);
+go("friendship");
+
+}
+
+/* ENVELOPE */
+function openEnvelope(){
+
+const env=document.getElementById("envelope");
+
+env.classList.toggle("open");
+
+}
+
+/* CANDLE */
+let candleLit=false;
+
+function toggleCandle(){
+
+const flame=document.getElementById("flame");
+const message=document.getElementById("cakeMessage");
+
+candleLit=!candleLit;
+
+if(candleLit){
+
+flame.classList.add("lit");
+message.classList.add("show");
+
+createConfetti();
+
+}else{
+
+flame.classList.remove("lit");
+
+}
+
+}
+
+/* CONFETTI */
+function createConfetti(){
+
+for(let i=0;i<80;i++){
+
+const c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+c.style.animationDelay=Math.random()*1.5+"s";
+c.style.transform=`rotate(${Math.random()*360}deg)`;
+
+c.style.background=[
+"#ed91b1",
+"#ffd166",
+"#8fd3ff",
+"#a8e6cf",
+"#cdb4db"
+][Math.floor(Math.random()*5)];
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),5500);
+
+}
+
+}
+
+/* TOAST */
+let toastTimer;
+
+function showToast(text){
+
+const toast=document.getElementById("toast");
+
+toast.innerHTML=text;
+toast.classList.add("show");
+
+clearTimeout(toastTimer);
+
+toastTimer=setTimeout(()=>{
+toast.classList.remove("show");
+},2500);
+
+}
+
+</script>
+
+</body>
+</html>
